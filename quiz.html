@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Подобрать маршрут — FootWay</title>
+  <meta name="description" content="Пройдите короткий тест из 3 вопросов, и мы подберём идеальный пеший маршрут по Москве или Санкт-Петербургу.">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .quiz-card {
+      padding: 0;
+      margin: 24px 0 40px;
+      background: transparent;
+      border: none;
+    }
+    
+    .quiz-step {
+      font-size: 13px;
+      color: #5a6778;
+      margin-bottom: 8px;
+    }
+    .quiz-question {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 26px;
+      color: #243b53;
+      margin-bottom: 22px;
+    }
+    .quiz-options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .quiz-option {
+      text-align: left;
+      padding: 16px 18px;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      color: #1a202c;
+      font-size: 15px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .quiz-option:hover {
+      border-color: #243b53;
+      background: #fff;
+    }
+    .quiz-option strong {
+      display: block;
+      color: #243b53;
+      margin-bottom: 4px;
+    }
+    .quiz-option span {
+      font-size: 13px;
+      color: #5a6778;
+    }
+    .result-box {
+      border: 1.5px solid #243b53;
+      padding: 24px;
+      margin-bottom: 20px;
+      background: #f8fafc;
+    }
+    .result-box img {
+      width: 100%;
+      max-height: 240px;
+      object-fit: cover;
+      margin-bottom: 16px;
+      display: block;
+    }
+       .result-badge {
+      display: block;
+      background: transparent;
+      color: #5a6778;
+      font-size: 13px;
+      padding: 0;
+      margin-bottom: 10px;
+    }
+
+    .result-box h3 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 22px;
+      color: #243b53;
+      margin-bottom: 8px;
+    }
+    .result-meta {
+      font-size: 13px;
+      color: #5a6778;
+      margin-bottom: 10px;
+    }
+    .btn-restart {
+      margin-top: 12px;
+      padding: 10px 18px;
+      border: 1.5px solid #243b53;
+      background: transparent;
+      color: #243b53;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-restart:hover {
+      background: #243b53;
+      color: #fff;
+    }
+    @media (max-width: 600px) {
+      .quiz-options { grid-template-columns: 1fr; }
+      .quiz-question { font-size: 22px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <a class="logo" href="index.html">FootWay</a>
+    <nav>
+      <a href="index.html#routes">Маршруты</a>
+      <a href="index.html#print">Печатные маршруты</a>
+      <a href="index.html#quest">Детский квест</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="tag">Подбор прогулки</p>
+      <h1>Какой маршрут вам подойдёт?</h1>
+      <p class="lead">Ответьте на 3 коротких вопроса о городе, времени и настроении — мы подберём идеальную прогулку из коллекции FootWay</p>
+    </section>
+
+    <div id="quiz-app" class="quiz-card"></div>
+
+    <section>
+      <a href="index.html#routes">← Вернуться ко всем маршрутам</a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>FootWay</p>
+  </footer>
+
+  <script>
+    const allRoutes = [
+      {
+        title: "Красная площадь",
+        city: "msk",
+        cityName: "Москва",
+        vibe: "classic",
+        length: "short",
+        meta: "2 км, 1 час, Центр Москвы",
+        desc: "Классическая прогулка, которая идеально подходит для первого знакомства с Москвой и главными символами города.",
+        img: "img/krasnaya-ploshchad-karusel.jpg",
+        url: "routes/krasnaya-ploshchad.html"
+      },
+      {
+        title: "Старый Арбат",
+        city: "msk",
+        cityName: "Москва",
+        vibe: "walk",
+        length: "short",
+        meta: "2 км, 1,5 часа, Пешеходный центр",
+        desc: "Неспешная прогулка по пешеходной улице и тихим переулкам Арбата с театром, памятниками и кафе по пути.",
+        img: "img/arbat-sneg.jpg",
+        url: "routes/arbat.html"
+      },
+      {
+        title: "Сретенка",
+        city: "msk",
+        cityName: "Москва",
+        vibe: "walk",
+        length: "short",
+        meta: "1,5 км, 1,5 часа, Тихие переулки",
+        desc: "Камерная прогулка вдали от туристических толп с исторической застройкой и уютной атмосферой старого города.",
+        img: "img/sretenka-zakat.jpg",
+        url: "routes/sretenka.html"
+      },
+      {
+        title: "Архитектура Петроградской стороны",
+        city: "spb",
+        cityName: "Санкт-Петербург",
+        vibe: "architecture",
+        length: "long",
+        meta: "6,4 км, 3,5 часа, 11 остановок",
+        desc: "Большой архитектурный маршрут от северного модерна и деревянных дач до неоклассики и конструктивизма.",
+        img: "img/spb-kamennoostrovsky.jpg",
+        url: "routes/spb-arch.html"
+      },
+      {
+        title: "От Остоженки до Поварской",
+        city: "msk",
+        cityName: "Москва",
+        vibe: "architecture",
+        length: "long",
+        meta: "6,1 км, 3,5 часа, 11 остановок",
+        desc: "Насыщенный архитектурный променад: модерн Льва Кекушева, дом-цилиндр Мельникова и неоготика.",
+        img: "img/msk-ostozhenka-arch.jpg",
+        url: "routes/msk-arch.html"
+      },
+      {
+        title: "Василеостровский арт-вектор",
+        city: "spb",
+        cityName: "Санкт-Петербург",
+        vibe: "art",
+        length: "medium",
+        meta: "2,6 км, 2 часа, 7 остановок",
+        desc: "Художественный маршрут на одном острове: от античных слепков и фасадной мозаики до стрит-арта и «Эрарты».",
+        img: "img/spb-vasilievsky-art.jpg",
+        url: "routes/spb-art.html"
+      },
+      {
+        title: "От Волхонки до «ГЭС-2»",
+        city: "msk",
+        cityName: "Москва",
+        vibe: "art",
+        length: "medium",
+        meta: "2,5 км, 2 часа, 8 остановок",
+        desc: "Художественная прогулка от старых мастеров и импрессионистов до мурала на бульваре и паблик-арта у воды.",
+        img: "img/msk-volkhonka-art.jpg",
+        url: "routes/msk-art.html"
+      }
+    ];
+
+    const questions = [
+      {
+        key: "city",
+        text: "В каком городе вы планируете прогулку?",
+        options: [
+          { value: "msk", title: "Москва", sub: "От Красной площади и Арбата до Остоженки и Болотной" },
+          { value: "spb", title: "Санкт-Петербург", sub: "Петроградская сторона и Васильевский остров" }
+        ]
+      },
+      {
+        key: "vibe",
+        text: "Какой формат вам сейчас ближе?",
+        options: [
+          { value: "walk", title: "Спокойная прогулка по переулкам", sub: "Атмосфера, истории улиц и уютные места" },
+          { value: "classic", title: "Первое знакомство с городом", sub: "Главные виды и символы" },
+          { value: "architecture", title: "Архитектура и детали зданий", sub: "Модерн, конструктивизм, особняки и разбор стилей" },
+          { value: "art", title: "Искусство, музеи и стрит-арт", sub: "Живопись, скульптура, галереи и уличные арт-объекты" }
+        ]
+      },
+      {
+        key: "length",
+        text: "Сколько времени и сил есть на прогулку?",
+        options: [
+          { value: "short", title: "Лёгкая (1 – 1,5 часа, до 2 км)", sub: "Короткий маршрут для приятного вечера или утра" },
+          { value: "medium", title: "Средняя (около 2 часов, +/- 2,5 км)", sub: "Насыщенная прогулка с остановками в галереях" },
+          { value: "long", title: "Большой променад (3,5 часа, 6 + км)", sub: "Для тех, кто готов пройти маршрут и увидеть максимум" }
+        ]
+      }
+    ];
+
+    let step = 0;
+    const answers = {};
+    const app = document.getElementById("quiz-app");
+
+    function renderStep() {
+      const q = questions[step];
+      app.innerHTML = `
+        <div class="quiz-step">Вопрос ${step + 1} из ${questions.length}</div>
+        <h2 class="quiz-question">${q.text}</h2>
+        <div class="quiz-options">
+          ${q.options.map(opt => `
+            <button class="quiz-option" onclick="handleAnswer('${q.key}', '${opt.value}')">
+              <strong>${opt.title}</strong>
+              <span>${opt.sub}</span>
+            </button>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    function handleAnswer(key, value) {
+      answers[key] = value;
+      step++;
+      if (step < questions.length) {
+        renderStep();
+      } else {
+        renderResult();
+      }
+    }
+
+    function renderResult() {
+      const cityRoutes = allRoutes.filter(r => r.city === answers.city);
+
+      const scored = cityRoutes.map(route => {
+        let score = 0;
+        if (route.vibe === answers.vibe) score += 2;
+        if (route.length === answers.length) score += 1;
+        return { ...route, score };
+      }).sort((a, b) => b.score - a.score);
+
+      const topRoutes = scored.slice(0, 2);
+
+      app.innerHTML = `
+        <div class="quiz-step">Подбор завершён</div>
+        <h2 class="quiz-question">Лучший маршрут для вас:</h2>
+        ${topRoutes.map((r, idx) => `
+          <article class="result-box">
+            <span class="result-badge">${idx === 0 ? "Идеальное совпадение" : "Запасной вариант"}, ${r.cityName}</span>
+            <img src="${r.img}" alt="${r.title}">
+            <h3>${r.title}</h3>
+            <div class="result-meta">${r.meta}</div>
+            <p style="margin-bottom: 16px;">${r.desc}</p>
+            <a class="button" href="${r.url}">Открыть маршрут →</a>
+          </article>
+        `).join("")}
+        <button class="btn-restart" onclick="restartQuiz()">Пройти тест заново</button>
+      `;
+    }
+
+    function restartQuiz() {
+      step = 0;
+      for (const k in answers) delete answers[k];
+      renderStep();
+    }
+
+    renderStep();
+  </script>
+</body>
+</html>

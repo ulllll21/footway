@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Предложить маршрут — FootWay</title>
+  <style>
+    :root {
+      --bg-color: #ffffff;
+      --text-main: #1a202c;
+      --text-muted: #5a6778;
+      --accent-navy: #243b53;
+      --accent-navy-hover: #102a43;
+      --border-color: #243b53;
+      --border-light: #cbd5e1;
+      --card-bg: #f8fafc;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.6;
+    }
+
+    /* Шапка как на главной FootWay */
+    header {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 24px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #edf2f7;
+    }
+
+    .logo {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 20px;
+      font-weight: bold;
+      color: var(--accent-navy);
+      text-decoration: none;
+    }
+
+    nav a {
+      color: var(--text-muted);
+      text-decoration: none;
+      margin-left: 24px;
+      font-size: 14px;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--accent-navy);
+    }
+
+    main {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 48px 20px 80px;
+    }
+
+    .subtitle {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 40px;
+      color: var(--accent-navy);
+      margin-bottom: 16px;
+      line-height: 1.2;
+    }
+
+    .lead {
+      color: var(--text-muted);
+      font-size: 15px;
+      margin-bottom: 40px;
+      max-width: 620px;
+    }
+
+    .form-section {
+      border: 1.5px solid var(--border-color);
+      padding: 28px;
+      margin-bottom: 32px;
+      background: #fff;
+    }
+
+    .section-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 22px;
+      color: var(--accent-navy);
+      margin-bottom: 20px;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-group:last-child {
+      margin-bottom: 0;
+    }
+
+    label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--accent-navy);
+      margin-bottom: 6px;
+    }
+
+    .hint {
+      display: block;
+      font-size: 12px;
+      font-weight: 400;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    input[type="text"],
+    input[type="url"],
+    textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border-light);
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--text-main);
+      background: #fff;
+      transition: border-color 0.2s;
+    }
+
+    input:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--accent-navy);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 90px;
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    /* Карточка одной точки маршрута */
+    .point-card {
+      border: 1.5px solid var(--border-color);
+      padding: 24px;
+      margin-bottom: 24px;
+      background: var(--card-bg);
+    }
+
+    .point-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .point-number {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 18px;
+      font-weight: bold;
+      color: var(--accent-navy);
+    }
+
+    .btn-remove {
+      background: none;
+      border: none;
+      color: #b91c1c;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .btn-remove:hover {
+      text-decoration: underline;
+    }
+
+    .btn-secondary {
+      display: inline-block;
+      padding: 10px 18px;
+      border: 1.5px solid var(--accent-navy);
+      background: transparent;
+      color: var(--accent-navy);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-bottom: 32px;
+      transition: all 0.2s;
+    }
+
+    .btn-secondary:hover {
+      background: var(--accent-navy);
+      color: #fff;
+    }
+
+    .btn-submit {
+      display: block;
+      width: 100%;
+      padding: 14px 24px;
+      background: var(--accent-navy);
+      color: #fff;
+      border: none;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-submit:hover {
+      background: var(--accent-navy-hover);
+    }
+
+    .btn-submit:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+    }
+
+    .btn-home {
+      display: block;
+      width: 100%;
+      margin-top: 12px;
+      padding: 12px 24px;
+      border: 1.5px solid var(--accent-navy);
+      background: transparent;
+      color: var(--accent-navy);
+      text-align: center;
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+
+    .btn-home:hover {
+      background: var(--accent-navy);
+      color: #fff;
+    }
+
+    @media (max-width: 600px) {
+      .row-2 {
+        grid-template-columns: 1fr;
+      }
+      h1 {
+        font-size: 30px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="../index.html" class="logo">FootWay</a>
+    <nav>
+      <a href="../index.html#routes">Маршруты</a>
+      <a href="../index.html#print">Печатные маршруты</a>
+      <a href="../quest.html">Детский квест</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="subtitle">Сообщество путешественников</div>
+    <h1>Предложить маршрут</h1>
+    <p class="lead">
+      Поделитесь любимой прогулкой по городу. Мы проверим точки, оформим страницу в стиле FootWay и опубликуем маршрут с указанием вашего авторства.
+    </p>
+
+    <form action="https://formspree.io" method="POST">
+
+      <section class="form-section">
+        <h2 class="section-title">1. О маршруте</h2>
+
+        <div class="form-group">
+          <label for="route-title">Название маршрута *</label>
+          <input type="text" id="route-title" name="route_title" placeholder="Например: Тихие дворы Петроградской стороны" required />
+        </div>
+
+        <div class="row-2">
+          <div class="form-group">
+            <label for="route-city">Город *</label>
+            <input type="text" id="route-city" name="route_city" placeholder="Санкт-Петербург" required />
+          </div>
+          <div class="form-group">
+            <label for="route-stats">Протяжённость и время</label>
+            <input type="text" id="route-stats" name="route_stats" placeholder="Например: 2,5 км · 1,5 часа" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="route-description">
+            Описание маршрута *
+            <span class="hint">Кому подойдёт прогулка, какая у неё атмосфера, с какой станции метро лучше начать.</span>
+          </label>
+          <textarea id="route-description" name="route_description" placeholder="Расскажите в нескольких предложениях о главном настроении прогулки..." required></textarea>
+        </div>
+      </section>
+
+      <h2 class="section-title">2. Точки маршрута (минимум 6)</h2>
+      <div id="points-container"></div>
+
+      <button type="button" class="btn-secondary" id="add-point-btn">+ Добавить ещё одну точку</button>
+
+      <!-- БЛОК 3: Финал / Закрывашка -->
+      <section class="form-section">
+        <h2 class="section-title">3. Завершение и комментарии</h2>
+
+        <div class="form-group">
+          <label for="route-outro">
+            Финал маршрута («закрывашка») *
+            <span class="hint">Где лучше закончить прогулку (кафе, смотровая площадка, парк) и напутствие гуляющим.</span>
+          </label>
+          <textarea id="route-outro" name="route_outro" placeholder="Например: Завершить прогулку советуем в кофейне на углу или на набережной на закате..." required></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="author-name">Ваше имя или ник для подписи (по желанию)</label>
+          <input type="text" id="author-name" name="author_name" placeholder="Автор маршрута или ссылка на Telegram" />
+        </div>
+      </section>
+
+      <button type="submit" class="btn-submit">Отправить маршрут на проверку</button>
+      <a href="index.html">← На главную</a>
+    </form>
+  </main>
+
+  <script>
+    const container = document.getElementById('points-container');
+    const addBtn = document.getElementById('add-point-btn');
+    const MIN_POINTS = 6;
+
+    function createPointCard(index) {
+      const card = document.createElement('div');
+      card.className = 'point-card';
+      const isRequired = index <= MIN_POINTS ? 'required' : '';
+      const reqMark = index <= MIN_POINTS ? ' *' : '';
+
+      card.innerHTML = `
+        <div class="point-header">
+          <span class="point-number">Точка №${index}</span>
+          ${index > MIN_POINTS ? '<button type="button" class="btn-remove" onclick="removePoint(this)">Удалить точку</button>' : ''}
+        </div>
+
+        <div class="form-group">
+          <label>Название места${reqMark}</label>
+          <input type="text" name="point_${index}_name" placeholder="Например: Дом с башнями" ${isRequired} />
+        </div>
+
+        <div class="row-2">
+          <div class="form-group">
+            <label>Ссылка на карту или координаты${reqMark}</label>
+            <input type="text" name="point_${index}_location" placeholder="Ссылка на Яндекс/Google Карты или 59.966, 30.311" ${isRequired} />
+          </div>
+          <div class="form-group">
+            <label>Ссылка на фото (Яндекс.Диск / облако)</label>
+            <input type="text" name="point_${index}_photo" placeholder="Ссылка на фото" />
+          </div>
+        </div>
+      `;
+
+      return card;
+    }
